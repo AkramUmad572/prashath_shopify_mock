@@ -1,0 +1,28 @@
+[project]
+name = "theatre-booking"
+version = "0.1.0"
+description = "Movie theatre ticket booking system"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=theatre_booking --cov=main --cov-report=term-missing --cov-fail-under=90"
+markers = [
+    "lint: static analysis checks (ruff)",
+    "infra: packaging / wiring / end-to-end smoke checks",
+]
+
+[tool.coverage.run]
+branch = true
+
+[tool.coverage.report]
+# The entry-point block is exercised by the subprocess test in test_infrastructure.py,
+# which coverage can't see, so leave it out of the report.
+exclude_also = ['if __name__ == "__main__":']
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
